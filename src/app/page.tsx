@@ -36,7 +36,7 @@ const TITLES: Record<Tab, { title: string; sub: string }> = {
   quotations: { title: 'Cotizaciones', sub: 'Cotizaciones con generación de PDF' },
   contracts: { title: 'Contratos de Renta', sub: 'Contratos de renta con generación de PDF' },
   events: { title: 'Calendario de Eventos', sub: 'Agenda de eventos y reservaciones' },
-  banking: { title: 'Datos Bancarios', sub: 'Imagen y datos de cobro, editables' },
+  banking: { title: 'Datos Bancarios', sub: 'Configura tus datos y descarga la imagen para compartir' },
   settings: { title: 'Configuración', sub: 'Datos del negocio para documentos PDF' },
 }
 

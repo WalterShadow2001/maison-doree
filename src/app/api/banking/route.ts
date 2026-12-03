@@ -3,12 +3,11 @@ import { db, initDatabase } from '@/lib/db'
 
 export const runtime = 'nodejs'
 
-// GET: load banking data (image + fields)
+// GET: load banking data (fields)
 export async function GET() {
   try {
     await initDatabase()
     const keys = [
-      'bank_image',
       'bank_name',
       'bank_account_holder',
       'bank_clabe',
@@ -26,7 +25,6 @@ export async function GET() {
       map[(r as any).key] = (r as any).value || ''
     }
     return NextResponse.json({
-      image: map['bank_image'] || '',
       fields: {
         name: map['bank_name'] || '',
         accountHolder: map['bank_account_holder'] || '',
@@ -41,17 +39,18 @@ export async function GET() {
   }
 }
 
-// PUT: save banking data (image + fields)
+// PUT: save banking data (fields only — the shareable image is generated
+// client-side from this data, nothing is uploaded)
 export async function PUT(req: NextRequest) {
   try {
     await initDatabase()
     const body = await req.json()
-    const { image, fields } = body
+    const { fields } = body
+
+    // Remove legacy uploaded image if present
+    await db.execute("DELETE FROM settings WHERE key = 'bank_image'")
 
     const entries: [string, string][] = []
-    if (typeof image === 'string') {
-      entries.push(['bank_image', image])
-    }
     if (fields) {
       if ('name' in fields) entries.push(['bank_name', String(fields.name || '')])
       if ('accountHolder' in fields) entries.push(['bank_account_holder', String(fields.accountHolder || '')])
@@ -70,7 +69,7 @@ export async function PUT(req: NextRequest) {
     }
 
     // Return the saved state
-    const keys = ['bank_image', 'bank_name', 'bank_account_holder', 'bank_clabe', 'bank_account_number', 'bank_card_number', 'bank_notes']
+    const keys = ['bank_name', 'bank_account_holder', 'bank_clabe', 'bank_account_number', 'bank_card_number', 'bank_notes']
     const placeholders = keys.map(() => '?').join(',')
     const result = await db.execute({
       sql: `SELECT key, value FROM settings WHERE key IN (${placeholders})`,
@@ -82,7 +81,6 @@ export async function PUT(req: NextRequest) {
     }
     return NextResponse.json({
       ok: true,
-      image: map['bank_image'] || '',
       fields: {
         name: map['bank_name'] || '',
         accountHolder: map['bank_account_holder'] || '',
