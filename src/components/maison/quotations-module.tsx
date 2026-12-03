@@ -26,6 +26,17 @@ function fmtDate(d: string) {
   try { return new Date(d + 'T00:00:00').toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }) } catch { return d }
 }
 
+/** Prefiere el nombre del cliente registrado; si no, el del snapshot guardado en la cotización. */
+function clientDisplayName(q: any): string | null {
+  if (q.client_name) return q.client_name
+  try {
+    const s = JSON.parse(q.client_snapshot || 'null')
+    return s?.name || null
+  } catch {
+    return null
+  }
+}
+
 const STATUS_STYLES: Record<string, string> = {
   draft: 'bg-secondary text-secondary-foreground',
   sent: 'bg-blue-100 text-blue-700',
@@ -249,9 +260,16 @@ export function QuotationsModule() {
                       <ShareQuotationButton
                         id={q.id}
                         folio={q.folio}
-                        clientName={q.client_name}
+                        clientName={clientDisplayName(q)}
                         total={q.total}
                         date={q.date}
+                        validUntil={q.valid_until}
+                        items={q.items || []}
+                        subtotal={q.subtotal}
+                        discount={q.discount}
+                        ivaRate={q.iva_rate}
+                        iva={q.iva}
+                        notes={q.notes}
                       />
                       <Button size="sm" variant="ghost" onClick={() => openEdit(q)}>
                         <Pencil className="h-3.5 w-3.5" />
