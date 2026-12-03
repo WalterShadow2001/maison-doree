@@ -290,25 +290,36 @@ export function QuotationsModule() {
 
             {/* Items */}
             <div className="border rounded-lg overflow-hidden">
-              <div className="bg-secondary/60 px-3 py-2 flex items-center justify-between">
+              <div className="bg-secondary/60 px-3 py-2 flex items-center justify-between flex-wrap gap-2">
                 <span className="font-semibold text-sm">Artículos</span>
-                <Select onValueChange={(v) => {
-                  const p = products.find(x => x.id === v)
-                  if (p) addItem(p)
-                }}>
-                  <SelectTrigger className="h-7 w-auto text-xs gap-1">
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-7 text-xs gap-1"
+                    onClick={() => addItem()}
+                  >
                     <PlusCircle className="h-3 w-3" />
-                    <SelectValue placeholder="Agregar producto..." />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {products.map((p) => <SelectItem key={p.id} value={p.id}>{p.name} · {fmt(p.price)}</SelectItem>)}
-                  </SelectContent>
-                </Select>
+                    Artículo personalizado
+                  </Button>
+                  <Select onValueChange={(v) => {
+                    const p = products.find(x => x.id === v)
+                    if (p) addItem(p)
+                  }}>
+                    <SelectTrigger className="h-7 w-auto text-xs gap-1">
+                      <PlusCircle className="h-3 w-3" />
+                      <SelectValue placeholder="Agregar producto..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {products.map((p) => <SelectItem key={p.id} value={p.id}>{p.name} · {fmt(p.price)}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
               <div className="max-h-72 overflow-y-auto scroll-area-thin">
                 {(form.items || []).length === 0 && (
                   <div className="p-6 text-center text-muted-foreground text-sm">
-                    Sin artículos. Use el botón "Agregar producto" o agregue uno personalizado.
+                    Sin artículos. Use "Artículo personalizado" o "Agregar producto" para añadir tantos como necesite.
                   </div>
                 )}
                 {(form.items || []).map((it: any, i: number) => (
@@ -343,16 +354,6 @@ export function QuotationsModule() {
                     </Button>
                   </div>
                 ))}
-                {(form.items || []).length === 0 && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="mt-2"
-                    onClick={() => addItem()}
-                  >
-                    <Plus className="h-3 w-3 mr-1" /> Agregar artículo personalizado
-                  </Button>
-                )}
               </div>
             </div>
 

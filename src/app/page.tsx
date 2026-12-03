@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import {
   LayoutDashboard, Package, Users, FileText, ScrollText, Calendar,
-  Settings, Menu,
+  Settings, Menu, Landmark,
 } from 'lucide-react'
 import { DashboardModule } from '@/components/maison/dashboard-module'
 import { ProductsModule } from '@/components/maison/products-module'
@@ -14,8 +14,9 @@ import { QuotationsModule } from '@/components/maison/quotations-module'
 import { ContractsModule } from '@/components/maison/contracts-module'
 import { EventsModule } from '@/components/maison/events-module'
 import { SettingsModule } from '@/components/maison/settings-module'
+import { BankingModule } from '@/components/maison/banking-module'
 
-type Tab = 'dashboard' | 'products' | 'clients' | 'quotations' | 'contracts' | 'events' | 'settings'
+type Tab = 'dashboard' | 'products' | 'clients' | 'quotations' | 'contracts' | 'events' | 'banking' | 'settings'
 
 const NAV: { id: Tab; label: string; icon: any }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -24,6 +25,7 @@ const NAV: { id: Tab; label: string; icon: any }[] = [
   { id: 'quotations', label: 'Cotizaciones', icon: FileText },
   { id: 'contracts', label: 'Contratos de Renta', icon: ScrollText },
   { id: 'events', label: 'Calendario', icon: Calendar },
+  { id: 'banking', label: 'Datos Bancarios', icon: Landmark },
   { id: 'settings', label: 'Configuración', icon: Settings },
 ]
 
@@ -34,6 +36,7 @@ const TITLES: Record<Tab, { title: string; sub: string }> = {
   quotations: { title: 'Cotizaciones', sub: 'Cotizaciones con generación de PDF' },
   contracts: { title: 'Contratos de Renta', sub: 'Contratos de renta con generación de PDF' },
   events: { title: 'Calendario de Eventos', sub: 'Agenda de eventos y reservaciones' },
+  banking: { title: 'Datos Bancarios', sub: 'Imagen y datos de cobro, editables' },
   settings: { title: 'Configuración', sub: 'Datos del negocio para documentos PDF' },
 }
 
@@ -165,6 +168,7 @@ export default function Home() {
           {activeTab === 'quotations' && <QuotationsModule />}
           {activeTab === 'contracts' && <ContractsModule />}
           {activeTab === 'events' && <EventsModule />}
+          {activeTab === 'banking' && <BankingModule />}
           {activeTab === 'settings' && <SettingsModule />}
         </main>
 
