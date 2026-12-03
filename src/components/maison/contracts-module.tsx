@@ -16,6 +16,7 @@ import {
 import { ScrollText, Plus, Search, Trash2, Pencil, Download, X, PlusCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { ClientSelectorWithAdd } from './client-selector-with-add'
+import { ShareContractButton } from './share-buttons'
 
 function fmt(n: number) {
   return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(n || 0)
@@ -243,6 +244,14 @@ export function ContractsModule() {
                       <Button size="sm" variant="ghost" onClick={() => downloadPDF(c.id)} title="Descargar PDF">
                         <Download className="h-3.5 w-3.5" />
                       </Button>
+                      <ShareContractButton
+                        id={c.id}
+                        folio={c.folio}
+                        clientName={c.client_name}
+                        total={c.total}
+                        eventDate={c.event_date}
+                        eventType={c.event_type}
+                      />
                       <Button size="sm" variant="ghost" onClick={() => openEdit(c)}>
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>

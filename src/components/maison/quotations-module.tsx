@@ -16,6 +16,7 @@ import {
 import { FileText, Plus, Search, Trash2, Pencil, Download, X, PlusCircle, Calendar } from 'lucide-react'
 import { toast } from 'sonner'
 import { ClientSelectorWithAdd } from './client-selector-with-add'
+import { ShareQuotationButton } from './share-buttons'
 
 function fmt(n: number) {
   return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(n || 0)
@@ -245,6 +246,13 @@ export function QuotationsModule() {
                       <Button size="sm" variant="ghost" onClick={() => downloadPDF(q.id)} title="Descargar PDF">
                         <Download className="h-3.5 w-3.5" />
                       </Button>
+                      <ShareQuotationButton
+                        id={q.id}
+                        folio={q.folio}
+                        clientName={q.client_name}
+                        total={q.total}
+                        date={q.date}
+                      />
                       <Button size="sm" variant="ghost" onClick={() => openEdit(q)}>
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
